@@ -30,8 +30,6 @@ class UsersTable
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
-                TextColumn::make('user_type')
-                    ->searchable(),
             ])
             ->filters([
                 //

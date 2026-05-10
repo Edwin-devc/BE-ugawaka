@@ -24,7 +24,6 @@ class DatabaseSeeder extends Seeder
         $admin = User::factory()->create([
             'name' => 'Admin',
             'email' => 'admin@example.com',
-            'user_type' => 'admin',
         ]);
 
         // Create services with predefined types

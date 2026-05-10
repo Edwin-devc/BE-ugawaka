@@ -3,8 +3,8 @@
 namespace App\Filament\Resources\Providers\Schemas;
 
 use Filament\Forms\Components\Select;
-use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 
 class ProviderForm
@@ -13,31 +13,45 @@ class ProviderForm
     {
         return $schema
             ->components([
-                Select::make('user_id')
-                    ->relationship('user', 'name')
+                TextInput::make('name')
                     ->required(),
+                TextInput::make('email')
+                    ->label('Email address')
+                    ->email()
+                    ->required(),
+                TextInput::make('phone_number')
+                    ->tel()
+                    ->required(),
+                TextInput::make('password')
+                    ->password()
+                    ->required(),
+                TextInput::make('latitude')
+                    ->required()
+                    ->numeric(),
+                TextInput::make('longitude')
+                    ->required()
+                    ->numeric(),
+                TextInput::make('nin')
+                    ->required(),
+                TextInput::make('rate')
+                    ->required()
+                    ->numeric(),
+                TextInput::make('status')
+                    ->required()
+                    ->default('inactive'),
+                Textarea::make('about')
+                    ->columnSpanFull(),
+                TextInput::make('total_earnings')
+                    ->required()
+                    ->numeric()
+                    ->default(0),
+                TextInput::make('balance')
+                    ->required()
+                    ->numeric()
+                    ->default(0),
                 Select::make('service_id')
                     ->relationship('service', 'name')
                     ->required(),
-                TextInput::make('phone')
-                    ->tel()
-                    ->required(),
-                TextInput::make('hourly_rate')
-                    ->required()
-                    ->numeric(),
-                TextInput::make('rating')
-                    ->required()
-                    ->numeric()
-                    ->default(0),
-                TextInput::make('status')
-                    ->required()
-                    ->default('active'),
-                Textarea::make('bio')
-                    ->columnSpanFull(),
-                TextInput::make('total_bookings')
-                    ->required()
-                    ->numeric()
-                    ->default(0),
             ]);
     }
 }

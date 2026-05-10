@@ -22,9 +22,6 @@ class UserForm
                 TextInput::make('password')
                     ->password()
                     ->required(),
-                TextInput::make('user_type')
-                    ->required()
-                    ->default('customer'),
             ]);
     }
 }

@@ -14,23 +14,34 @@ class ProvidersTable
     {
         return $table
             ->columns([
-                TextColumn::make('user.name')
+                TextColumn::make('name')
                     ->searchable(),
-                TextColumn::make('service.name')
+                TextColumn::make('email')
+                    ->label('Email address')
                     ->searchable(),
-                TextColumn::make('phone')
+                TextColumn::make('phone_number')
                     ->searchable(),
-                TextColumn::make('hourly_rate')
+                TextColumn::make('latitude')
                     ->numeric()
                     ->sortable(),
-                TextColumn::make('rating')
+                TextColumn::make('longitude')
+                    ->numeric()
+                    ->sortable(),
+                TextColumn::make('nin')
+                    ->searchable(),
+                TextColumn::make('rate')
                     ->numeric()
                     ->sortable(),
                 TextColumn::make('status')
                     ->searchable(),
-                TextColumn::make('total_bookings')
+                TextColumn::make('total_earnings')
                     ->numeric()
                     ->sortable(),
+                TextColumn::make('balance')
+                    ->numeric()
+                    ->sortable(),
+                TextColumn::make('service.name')
+                    ->searchable(),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

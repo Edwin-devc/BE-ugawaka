@@ -13,16 +13,20 @@ return new class extends Migration
     {
         Schema::create('providers', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->string('name');
+            $table->string('email')->unique();
+            $table->string('phone_number');
+            $table->string('password');
+            $table->decimal('latitude', 10, 8);
+            $table->decimal('longitude', 11, 8);
+            $table->string('nin', 14);
+            $table->decimal('rate', 8, 2);
+            $table->enum('status', ['active', 'inactive', 'suspended'])->default('inactive');
+            $table->text('about')->nullable();
+            $table->decimal('total_earnings', 10, 2)->default(0);
+            $table->decimal('balance', 10, 2)->default(0);
             $table->foreignId('service_id')->constrained()->cascadeOnDelete();
-            $table->string('phone');
-            $table->decimal('hourly_rate', 8, 2);
-            $table->decimal('rating', 3, 2)->default(0);
-            $table->enum('status', ['active', 'inactive', 'suspended'])->default('active');
-            $table->text('bio')->nullable();
-            $table->integer('total_bookings')->default(0);
             $table->timestamps();
-            $table->unique(['user_id']);
         });
     }
 

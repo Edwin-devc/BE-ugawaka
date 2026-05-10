@@ -3,19 +3,30 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;
 
-#[Fillable(['user_id', 'service_id', 'phone', 'hourly_rate', 'rating', 'status', 'bio', 'total_bookings'])]
-class Provider extends Model
+#[Fillable(['name', 'email', 'phone_number', 'password', 'latitude', 'longitude', 'nin', 'rate', 'status', 'about', 'total_earnings', 'balance', 'service_id'])]
+#[Hidden(['password'])]
+class Provider extends Authenticatable
 {
-    use HasFactory;
+    use HasApiTokens, HasFactory, Notifiable;
 
-    public function user(): BelongsTo
+    protected function casts(): array
     {
-        return $this->belongsTo(User::class);
+        return [
+            'password' => 'hashed',
+            'latitude' => 'float',
+            'longitude' => 'float',
+            'rate' => 'decimal:2',
+            'total_earnings' => 'decimal:2',
+            'balance' => 'decimal:2',
+        ];
     }
 
     public function service(): BelongsTo
@@ -31,10 +42,5 @@ class Provider extends Model
     public function bookings(): HasMany
     {
         return $this->hasMany(Booking::class);
-    }
-
-    public function isAvailable(): bool
-    {
-        return $this->status === 'active';
     }
 }

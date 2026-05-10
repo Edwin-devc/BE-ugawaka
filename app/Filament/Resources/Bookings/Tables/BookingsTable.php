@@ -14,13 +14,16 @@ class BookingsTable
     {
         return $table
             ->columns([
-                TextColumn::make('customer.id')
+                TextColumn::make('customer.name')
                     ->searchable(),
-                TextColumn::make('provider.id')
+                TextColumn::make('provider.name')
                     ->searchable(),
                 TextColumn::make('service.name')
                     ->searchable(),
-                TextColumn::make('scheduled_at')
+                TextColumn::make('scheduled_on')
+                    ->date()
+                    ->sortable(),
+                TextColumn::make('started_at')
                     ->dateTime()
                     ->sortable(),
                 TextColumn::make('completed_at')

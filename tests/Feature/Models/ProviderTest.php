@@ -1,6 +1,8 @@
 <?php
 
+use App\Models\Booking;
 use App\Models\Provider;
+use App\Models\ProviderLocation;
 use App\Models\Service;
 use App\Models\User;
 
@@ -20,14 +22,14 @@ describe('Provider Model', function () {
 
     it('can have multiple locations', function () {
         $provider = Provider::factory()->create();
-        \App\Models\ProviderLocation::factory(3)->create(['provider_id' => $provider->id]);
+        ProviderLocation::factory(3)->create(['provider_id' => $provider->id]);
 
         expect($provider->refresh()->locations)->toHaveCount(3);
     });
 
     it('can have multiple bookings', function () {
         $provider = Provider::factory()->create();
-        \App\Models\Booking::factory(5)->create(['provider_id' => $provider->id]);
+        Booking::factory(5)->create(['provider_id' => $provider->id]);
 
         expect($provider->refresh()->bookings)->toHaveCount(5);
     });

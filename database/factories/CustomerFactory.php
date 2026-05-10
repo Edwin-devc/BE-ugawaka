@@ -3,8 +3,8 @@
 namespace Database\Factories;
 
 use App\Models\Customer;
-use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Facades\Hash;
 
 /**
  * @extends Factory<Customer>
@@ -19,11 +19,12 @@ class CustomerFactory extends Factory
     public function definition(): array
     {
         return [
-            'user_id' => User::factory()->create(['user_type' => 'customer'])->id,
-            'phone' => fake()->phoneNumber(),
-            'address' => fake()->address(),
-            'city' => fake()->city(),
-            'postal_code' => fake()->postcode(),
+            'name' => fake()->name(),
+            'email' => fake()->unique()->safeEmail(),
+            'phone_number' => fake()->phoneNumber(),
+            'password' => Hash::make('password'),
+            'latitude' => fake()->latitude(),
+            'longitude' => fake()->longitude(),
         ];
     }
 }

@@ -24,7 +24,8 @@ class BookingFactory extends Factory
             'customer_id' => Customer::first()?->id ?? Customer::factory(),
             'provider_id' => Provider::first()?->id ?? Provider::factory(),
             'service_id' => Service::first()?->id ?? Service::factory(),
-            'scheduled_at' => fake()->dateTimeBetween('+1 day', '+30 days'),
+            'scheduled_on' => fake()->date(),
+            'started_at' => null,
             'completed_at' => null,
             'total_cost' => null,
             'description' => fake()->sentence(),
@@ -39,6 +40,7 @@ class BookingFactory extends Factory
     {
         return $this->state(fn (array $attributes) => [
             'status' => 'completed',
+            'started_at' => now()->subHours(2),
             'completed_at' => now(),
             'rating' => fake()->numberBetween(1, 5),
             'review' => fake()->paragraph(),

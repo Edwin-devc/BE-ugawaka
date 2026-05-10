@@ -14,14 +14,19 @@ class CustomersTable
     {
         return $table
             ->columns([
-                TextColumn::make('user.name')
+                TextColumn::make('name')
                     ->searchable(),
-                TextColumn::make('phone')
+                TextColumn::make('email')
+                    ->label('Email address')
                     ->searchable(),
-                TextColumn::make('city')
+                TextColumn::make('phone_number')
                     ->searchable(),
-                TextColumn::make('postal_code')
-                    ->searchable(),
+                TextColumn::make('latitude')
+                    ->numeric()
+                    ->sortable(),
+                TextColumn::make('longitude')
+                    ->numeric()
+                    ->sortable(),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

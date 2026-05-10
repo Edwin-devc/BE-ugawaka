@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['customer_id', 'provider_id', 'service_id', 'scheduled_at', 'completed_at', 'total_cost', 'description', 'notes', 'rating', 'review', 'status'])]
+#[Fillable(['customer_id', 'provider_id', 'service_id', 'scheduled_on', 'started_at', 'completed_at', 'total_cost', 'description', 'notes', 'rating', 'review', 'status'])]
 class Booking extends Model
 {
     use HasFactory;
@@ -15,7 +15,8 @@ class Booking extends Model
     protected function casts(): array
     {
         return [
-            'scheduled_at' => 'datetime',
+            'scheduled_on' => 'date',
+            'started_at' => 'datetime',
             'completed_at' => 'datetime',
         ];
     }

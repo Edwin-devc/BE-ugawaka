@@ -1,23 +1,20 @@
 <?php
 
-declare(strict_types=1);
-
 namespace App\Policies;
 
-use Illuminate\Foundation\Auth\User as AuthUser;
-use App\Models\Provider;
 use Illuminate\Auth\Access\HandlesAuthorization;
+use Illuminate\Foundation\Auth\User as AuthUser;
 
 class ProviderPolicy
 {
     use HandlesAuthorization;
-    
+
     public function viewAny(AuthUser $authUser): bool
     {
         return $authUser->can('ViewAny:Provider');
     }
 
-    public function view(AuthUser $authUser, Provider $provider): bool
+    public function view(AuthUser $authUser): bool
     {
         return $authUser->can('View:Provider');
     }
@@ -27,12 +24,12 @@ class ProviderPolicy
         return $authUser->can('Create:Provider');
     }
 
-    public function update(AuthUser $authUser, Provider $provider): bool
+    public function update(AuthUser $authUser): bool
     {
         return $authUser->can('Update:Provider');
     }
 
-    public function delete(AuthUser $authUser, Provider $provider): bool
+    public function delete(AuthUser $authUser): bool
     {
         return $authUser->can('Delete:Provider');
     }
@@ -42,12 +39,12 @@ class ProviderPolicy
         return $authUser->can('DeleteAny:Provider');
     }
 
-    public function restore(AuthUser $authUser, Provider $provider): bool
+    public function restore(AuthUser $authUser): bool
     {
         return $authUser->can('Restore:Provider');
     }
 
-    public function forceDelete(AuthUser $authUser, Provider $provider): bool
+    public function forceDelete(AuthUser $authUser): bool
     {
         return $authUser->can('ForceDelete:Provider');
     }
@@ -62,7 +59,7 @@ class ProviderPolicy
         return $authUser->can('RestoreAny:Provider');
     }
 
-    public function replicate(AuthUser $authUser, Provider $provider): bool
+    public function replicate(AuthUser $authUser): bool
     {
         return $authUser->can('Replicate:Provider');
     }
@@ -71,5 +68,4 @@ class ProviderPolicy
     {
         return $authUser->can('Reorder:Provider');
     }
-
 }

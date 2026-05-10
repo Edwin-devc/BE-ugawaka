@@ -4,8 +4,8 @@ namespace Database\Factories;
 
 use App\Models\Provider;
 use App\Models\Service;
-use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Facades\Hash;
 
 /**
  * @extends Factory<Provider>
@@ -20,28 +20,19 @@ class ProviderFactory extends Factory
     public function definition(): array
     {
         return [
-            'user_id' => User::factory()->create(['user_type' => 'provider'])->id,
-            'service_id' => Service::first()?->id ?? Service::factory()->create()->id,
-            'phone' => fake()->phoneNumber(),
-            'hourly_rate' => fake()->numberBetween(20, 150),
-            'rating' => fake()->numberBetween(1, 5),
-            'status' => 'active',
-            'bio' => fake()->paragraph(),
-            'total_bookings' => fake()->numberBetween(0, 50),
-        ];
-    }
-
-    public function inactive(): static
-    {
-        return $this->state(fn (array $attributes) => [
+            'name' => fake()->name(),
+            'email' => fake()->unique()->safeEmail(),
+            'phone_number' => fake()->phoneNumber(),
+            'password' => Hash::make('password'),
+            'latitude' => fake()->latitude(),
+            'longitude' => fake()->longitude(),
+            'nin' => fake()->unique()->numerify('##############'),
+            'rate' => fake()->randomFloat(2, 20, 150),
             'status' => 'inactive',
-        ]);
-    }
-
-    public function suspended(): static
-    {
-        return $this->state(fn (array $attributes) => [
-            'status' => 'suspended',
-        ]);
+            'about' => fake()->paragraph(),
+            'total_earnings' => fake()->randomFloat(2, 0, 10000),
+            'balance' => fake()->randomFloat(2, 0, 2000),
+            'service_id' => Service::first()?->id ?? Service::factory()->create()->id,
+        ];
     }
 }

@@ -2,9 +2,7 @@
 
 namespace App\Filament\Resources\Customers\Schemas;
 
-use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Textarea;
 use Filament\Schemas\Schema;
 
 class CustomerForm
@@ -13,15 +11,24 @@ class CustomerForm
     {
         return $schema
             ->components([
-                Select::make('user_id')
-                    ->relationship('user', 'name')
+                TextInput::make('name')
                     ->required(),
-                TextInput::make('phone')
-                    ->tel(),
-                Textarea::make('address')
-                    ->columnSpanFull(),
-                TextInput::make('city'),
-                TextInput::make('postal_code'),
+                TextInput::make('email')
+                    ->label('Email address')
+                    ->email()
+                    ->required(),
+                TextInput::make('phone_number')
+                    ->tel()
+                    ->required(),
+                TextInput::make('password')
+                    ->password()
+                    ->required(),
+                TextInput::make('latitude')
+                    ->required()
+                    ->numeric(),
+                TextInput::make('longitude')
+                    ->required()
+                    ->numeric(),
             ]);
     }
 }

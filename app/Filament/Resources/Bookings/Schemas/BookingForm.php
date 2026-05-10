@@ -2,10 +2,11 @@
 
 namespace App\Filament\Resources\Bookings\Schemas;
 
+use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 
 class BookingForm
@@ -15,16 +16,16 @@ class BookingForm
         return $schema
             ->components([
                 Select::make('customer_id')
-                    ->relationship('customer', 'id')
+                    ->relationship('customer', 'name')
                     ->required(),
                 Select::make('provider_id')
-                    ->relationship('provider', 'id')
+                    ->relationship('provider', 'name')
                     ->required(),
                 Select::make('service_id')
                     ->relationship('service', 'name')
                     ->required(),
-                DateTimePicker::make('scheduled_at')
-                    ->required(),
+                DatePicker::make('scheduled_on'),
+                DateTimePicker::make('started_at'),
                 DateTimePicker::make('completed_at'),
                 TextInput::make('total_cost')
                     ->numeric()
