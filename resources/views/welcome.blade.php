@@ -331,10 +331,10 @@
                                 </p>
                             </div>
                             <div class="flex flex-wrap items-center gap-4">
-                                <a href="#" class="rounded-full bg-[var(--ink)] px-6 py-3 text-sm font-semibold text-[var(--paper)] transition hover:-translate-y-0.5 hover:shadow-lg">
+                                <a href="{{ asset('ugawaka.apk') }}" class="rounded-full bg-[var(--ink)] px-6 py-3 text-sm font-semibold text-[var(--paper)] transition hover:-translate-y-0.5 hover:shadow-lg" download>
                                     Download APK
                                 </a>
-                                <span class="text-xs text-[var(--muted)]">APK link coming soon</span>
+                                <span class="text-xs text-[var(--muted)]">Version 1.0.0</span>
                             </div>
                         </div>
                     </div>
