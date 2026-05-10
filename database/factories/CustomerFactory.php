@@ -23,8 +23,6 @@ class CustomerFactory extends Factory
             'email' => fake()->unique()->safeEmail(),
             'phone_number' => fake()->phoneNumber(),
             'password' => Hash::make('password'),
-            'latitude' => fake()->latitude(),
-            'longitude' => fake()->longitude(),
         ];
     }
 }

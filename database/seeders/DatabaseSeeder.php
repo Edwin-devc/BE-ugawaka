@@ -5,7 +5,6 @@ namespace Database\Seeders;
 use App\Models\Booking;
 use App\Models\Customer;
 use App\Models\Provider;
-use App\Models\ProviderLocation;
 use App\Models\Service;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
@@ -45,13 +44,6 @@ class DatabaseSeeder extends Seeder
         for ($i = 0; $i < 10; $i++) {
             $providers[] = Provider::factory()->create([
                 'service_id' => $services[$i % count($services)]->id,
-            ]);
-        }
-
-        // Create provider locations
-        foreach ($providers as $provider) {
-            ProviderLocation::factory(2)->create([
-                'provider_id' => $provider->id,
             ]);
         }
 

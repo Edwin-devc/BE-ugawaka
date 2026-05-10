@@ -54,7 +54,7 @@ describe('Booking Model', function () {
         expect($booking->customer_id)->not()->toBeNull();
         expect($booking->provider_id)->not()->toBeNull();
         expect($booking->service_id)->not()->toBeNull();
-        expect($booking->scheduled_at)->not()->toBeNull();
+        expect($booking->scheduled_on)->not()->toBeNull();
         expect($booking->status)->toBeIn(['pending', 'accepted', 'rejected', 'in_progress', 'completed', 'cancelled']);
     });
 

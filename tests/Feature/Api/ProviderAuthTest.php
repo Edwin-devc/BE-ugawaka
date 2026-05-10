@@ -14,9 +14,11 @@ it('can register a provider', function () {
         'password' => 'password123',
         'password_confirmation' => 'password123',
         'service_id' => $service->id,
-        'latitude' => 0.0,
-        'longitude' => 0.0,
         'nin' => 'CM1234567890',
+        'latitude' => 3.8480,
+        'longitude' => 11.5021,
+        'rate' => 15.50,
+        'about' => 'Experienced provider.',
     ]);
 
     $response->assertStatus(201)
@@ -29,6 +31,7 @@ it('can register a provider', function () {
 it('can login a provider', function () {
     $provider = Provider::factory()->create([
         'password' => bcrypt('password123'),
+        'status' => 'active',
     ]);
 
     $response = $this->postJson('/api/provider/login', [

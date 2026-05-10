@@ -30,7 +30,7 @@ class BookingsTable
                     ->dateTime()
                     ->sortable(),
                 TextColumn::make('total_cost')
-                    ->money()
+                    ->money('UGX')
                     ->sortable(),
                 TextColumn::make('rating')
                     ->numeric()

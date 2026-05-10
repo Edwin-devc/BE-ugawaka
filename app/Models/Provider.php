@@ -34,11 +34,6 @@ class Provider extends Authenticatable
         return $this->belongsTo(Service::class);
     }
 
-    public function locations(): HasMany
-    {
-        return $this->hasMany(ProviderLocation::class);
-    }
-
     public function bookings(): HasMany
     {
         return $this->hasMany(Booking::class);

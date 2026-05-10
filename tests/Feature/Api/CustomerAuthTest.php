@@ -10,8 +10,6 @@ it('can register a customer', function () {
         'phone_number' => '1234567890',
         'password' => 'password123',
         'password_confirmation' => 'password123',
-        'latitude' => 0.0,
-        'longitude' => 0.0,
     ]);
 
     $response->assertStatus(201)

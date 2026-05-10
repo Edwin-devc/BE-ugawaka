@@ -10,7 +10,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 
-#[Fillable(['name', 'email', 'phone_number', 'password', 'latitude', 'longitude'])]
+#[Fillable(['name', 'email', 'phone_number', 'password'])]
 #[Hidden(['password'])]
 class Customer extends Authenticatable
 {
@@ -20,8 +20,6 @@ class Customer extends Authenticatable
     {
         return [
             'password' => 'hashed',
-            'latitude' => 'float',
-            'longitude' => 'float',
         ];
     }
 

@@ -21,12 +21,6 @@ class CustomersTable
                     ->searchable(),
                 TextColumn::make('phone_number')
                     ->searchable(),
-                TextColumn::make('latitude')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('longitude')
-                    ->numeric()
-                    ->sortable(),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

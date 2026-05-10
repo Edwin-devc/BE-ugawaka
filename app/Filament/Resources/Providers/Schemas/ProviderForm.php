@@ -36,9 +36,6 @@ class ProviderForm
                 TextInput::make('rate')
                     ->required()
                     ->numeric(),
-                TextInput::make('status')
-                    ->required()
-                    ->default('inactive'),
                 Textarea::make('about')
                     ->columnSpanFull(),
                 TextInput::make('total_earnings')

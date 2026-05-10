@@ -23,12 +23,6 @@ class CustomerForm
                 TextInput::make('password')
                     ->password()
                     ->required(),
-                TextInput::make('latitude')
-                    ->required()
-                    ->numeric(),
-                TextInput::make('longitude')
-                    ->required()
-                    ->numeric(),
             ]);
     }
 }

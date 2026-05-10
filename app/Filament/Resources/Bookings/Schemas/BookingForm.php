@@ -29,7 +29,7 @@ class BookingForm
                 DateTimePicker::make('completed_at'),
                 TextInput::make('total_cost')
                     ->numeric()
-                    ->prefix('$'),
+                    ->prefix('UGX'),
                 Textarea::make('description')
                     ->columnSpanFull(),
                 Textarea::make('notes')

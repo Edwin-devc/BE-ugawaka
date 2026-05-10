@@ -17,8 +17,6 @@ class CustomerAuthController extends Controller
             'email' => 'required|string|email|max:255|unique:customers',
             'phone_number' => 'required|string|max:20|unique:customers',
             'password' => 'required|string|min:8|confirmed',
-            'latitude' => 'required|numeric',
-            'longitude' => 'required|numeric',
         ]);
 
         $customer = Customer::create([
@@ -26,8 +24,6 @@ class CustomerAuthController extends Controller
             'email' => $validated['email'],
             'phone_number' => $validated['phone_number'],
             'password' => Hash::make($validated['password']),
-            'latitude' => $validated['latitude'],
-            'longitude' => $validated['longitude'],
         ]);
 
         $token = $customer->createToken('customer_token', ['customer'])->plainTextToken;

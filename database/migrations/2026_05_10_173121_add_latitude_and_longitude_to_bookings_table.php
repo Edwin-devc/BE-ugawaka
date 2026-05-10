@@ -11,16 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('provider_locations', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('provider_id')->constrained()->cascadeOnDelete();
-            $table->string('city');
-            $table->string('postal_code');
+        Schema::table('bookings', function (Blueprint $table) {
             $table->decimal('latitude', 10, 8)->nullable();
             $table->decimal('longitude', 11, 8)->nullable();
-            $table->integer('service_radius_km')->default(10);
-            $table->timestamps();
-            $table->unique(['provider_id', 'city', 'postal_code']);
         });
     }
 
@@ -29,6 +22,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('provider_locations');
+        Schema::table('bookings', function (Blueprint $table) {
+            $table->dropColumn(['latitude', 'longitude']);
+        });
     }
 };

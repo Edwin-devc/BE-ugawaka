@@ -21,6 +21,8 @@ class ProviderAuthController extends Controller
             'latitude' => 'required|numeric',
             'longitude' => 'required|numeric',
             'nin' => 'required|string|max:255',
+            'rate' => 'required|numeric|min:0',
+            'about' => 'nullable|string',
         ]);
 
         $provider = Provider::create([
@@ -32,7 +34,8 @@ class ProviderAuthController extends Controller
             'latitude' => $validated['latitude'],
             'longitude' => $validated['longitude'],
             'nin' => $validated['nin'],
-            'rate' => 0.00,
+            'rate' => $validated['rate'],
+            'about' => $validated['about'] ?? null,
             'status' => 'inactive',
             'total_earnings' => 0.00,
             'balance' => 0.00,
@@ -59,6 +62,18 @@ class ProviderAuthController extends Controller
             throw ValidationException::withMessages([
                 'email' => ['The provided credentials are incorrect.'],
             ]);
+        }
+
+        if ($provider->status === 'suspended') {
+            return response()->json([
+                'message' => 'Your account has been suspended. Please contact support for assistance.',
+            ], 403);
+        }
+
+        if ($provider->status === 'inactive') {
+            return response()->json([
+                'message' => 'Your account is awaiting admin approval. Please wait for approval before logging in.',
+            ], 403);
         }
 
         $token = $provider->createToken('provider_token', ['provider'])->plainTextToken;
